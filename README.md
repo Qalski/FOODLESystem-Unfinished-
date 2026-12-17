@@ -8,7 +8,7 @@ The interface is React 19, bundled by esbuild into `public/app.js`.
 
 The Render Blueprint in `render.yaml` runs the Node.js app as a public web service. It starts with a fresh database. Use **Register** on the landing page to create a café and its first admin account. The local guided demo and its sample accounts remain available through the Windows launcher.
 
-The free service uses temporary storage. Use sample data when demonstrating orders and reports, since the service can lose its database when it restarts or redeploys.
+The public demo uses a separate Render PostgreSQL database. Its data survives web service restarts. The free database expires after 30 days, so use sample data for this demo.
 
 ```
 src/App.jsx            shell, left sidebar, router, session
