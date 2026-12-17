@@ -1,0 +1,29 @@
+{
+  "source": "demo",
+  "items": [
+    {
+      "name": "Cafe Latte",
+      "category": "Coffee",
+      "price_sen": 900,
+      "description": "Double shot with steamed milk"
+    },
+    {
+      "name": "Nasi Lemak Ayam",
+      "category": "Kitchen",
+      "price_sen": 1250,
+      "description": "Coconut rice, fried chicken and sambal"
+    },
+    {
+      "name": "Teh Tarik",
+      "category": "Tea and local",
+      "price_sen": 450,
+      "description": "Malaysian pulled milk tea"
+    },
+    {
+      "name": "Pandan Cake Slice",
+      "category": "Dessert",
+      "price_sen": 700,
+      "description": "Soft pandan sponge"
+    }
+  ]
+}

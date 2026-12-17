@@ -4,7 +4,6 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PGlite } from "@electric-sql/pglite";
 import { tableBill } from './guided-flow.mjs';
 import { resolveBindHost } from './presentation.mjs';
 import { expandDemoMenu, backfillMenuPhotos, mountCatalog } from './catalog.mjs';
@@ -27,10 +26,14 @@ let db;
 let driver;
 
 async function connect() {
-  if (process.env.DATABASE_URL) {
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  if (process.env.RENDER_SERVICE_TYPE === 'web' && !databaseUrl) {
+    throw new Error('Set DATABASE_URL to the internal URL of the Render PostgreSQL database.');
+  }
+  if (databaseUrl) {
     const { default: pg } = await import("pg").catch(() => ({ default: null }));
     if (!pg) throw new Error("DATABASE_URL set but the 'pg' package is not installed. Run: npm i pg");
-    const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
+    const pool = new pg.Pool({ connectionString: databaseUrl, ssl: { rejectUnauthorized: false }, connectionTimeoutMillis: 10000 });
     driver = "postgres";
     db = {
       query: (text, params) => pool.query(text, params),
@@ -43,6 +46,7 @@ async function connect() {
       },
     };
   } else {
+    const { PGlite } = await import("@electric-sql/pglite");
     const dataDir = process.env.FOODLE_DATA || path.join(__dirname, "data");
     if (!process.env.DATABASE_URL) {
       const { acquire } = await import("./db/lock.mjs");
@@ -1084,7 +1088,9 @@ app.post("/api/platform/tenants", requireUser, wrap(async (req, res) => {
 /* ------------------------------------------------------------------ static */
 
 const { createCatalog } = await import('./landing-catalog.mjs');
-const readLandingCatalog = createCatalog();
+const readLandingCatalog = publicWeb && !process.env.SUPABASE_URL?.trim() && !process.env.SUPABASE_PUBLISHABLE_KEY?.trim()
+  ? async () => JSON.parse(fs.readFileSync(new URL('./public/landing-menu.json', import.meta.url), 'utf8'))
+  : createCatalog();
 app.get('/api/landing/menu', async (_req, res) => {
   res.set('Cache-Control', 'no-store');
   try {
@@ -1117,6 +1123,7 @@ app.use((err, _req, res, _next) => {
 
 const port = PORT;
 await connect();
+console.log(`Preparing Foodle database (${driver})`);
 await migrate();
 if (guided || process.env.FOODLE_TEST_CATALOG === '1' && driver === 'pglite') await expandDemoMenu(db);
 // fill in any dish photo that is still missing, on any database

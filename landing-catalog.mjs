@@ -1,5 +1,4 @@
 import { readFile } from 'node:fs/promises';
-import { PGlite } from '@electric-sql/pglite';
 
 const fields = 'name,category,price_sen,description';
 const migration = new URL('./supabase/migrations/20261119000100_foodle_landing_menu.sql', import.meta.url);
@@ -26,6 +25,7 @@ export function createCatalog({env=process.env, fetchImpl=fetch, db}={}) {
   let ready;
   return async () => {
     ready ??= db || (async () => {
+      const { PGlite } = await import('@electric-sql/pglite');
       const local = new PGlite();
       try {
         await local.exec('create role anon; create role authenticated;');
