@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: foodle-system
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.18.0"
+      - key: FOODLE_PUBLIC_WEB
+        value: "1"

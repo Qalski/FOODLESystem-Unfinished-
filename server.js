@@ -15,8 +15,9 @@ import { fillDemoHistory, clearDemoHistory } from './db/demo-history.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = Number(process.env.PORT || 4173);
-const guided = process.env.FOODLE_GUIDED === '1' && !process.env.DATABASE_URL && process.env.FOODLE_DATA === path.join(__dirname, 'data-guided');
-const bindHost = resolveBindHost(process.env.FOODLE_PRESENTATION_HOST, guided);
+const publicWeb = process.env.FOODLE_PUBLIC_WEB === '1';
+const guided = !publicWeb && process.env.FOODLE_GUIDED === '1' && !process.env.DATABASE_URL && process.env.FOODLE_DATA === path.join(__dirname, 'data-guided');
+const bindHost = publicWeb ? '0.0.0.0' : resolveBindHost(process.env.FOODLE_PRESENTATION_HOST, guided);
 
 app.use(express.json({ limit: "256kb" }));
 

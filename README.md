@@ -4,6 +4,12 @@ Double-click **Start Foodle.bat**, then open `http://127.0.0.1:4182/`. The first
 
 The interface is React 19, bundled by esbuild into `public/app.js`.
 
+## Public class demo
+
+The Render Blueprint in `render.yaml` runs the Node.js app as a public web service. It starts with a fresh database. Use **Register** on the landing page to create a café and its first admin account. The local guided demo and its sample accounts remain available through the Windows launcher.
+
+The free service uses temporary storage. Use sample data when demonstrating orders and reports, since the service can lose its database when it restarts or redeploys.
+
 ```
 src/App.jsx            shell, left sidebar, router, session
 src/SideNav.jsx        the left sidebar, grouped by screen and task
