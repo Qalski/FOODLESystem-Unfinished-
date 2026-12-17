@@ -1,5 +1,7 @@
 # Foodle — IMS552 cafe management system
 
+[Open the live Foodle app](https://foodlesystem-unfinished.onrender.com/)
+
 Double-click **Start Foodle.bat**, then open `http://127.0.0.1:4182/`. The first launch installs dependencies, builds the React bundle and seeds a local demo database. Keep the launcher window open. This is the current build; port 4180 and the original groupmate HTML are not this build.
 
 The interface is React 19, bundled by esbuild into `public/app.js`.
